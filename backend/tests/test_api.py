@@ -405,3 +405,24 @@ def test_investment_and_delivery_scams_high_risk(app_with_mock):
     assert res.status_code == 200
     assert res.json()["result"]["risk_level"] == "HIGH"
 
+
+def test_rate_limiting_returns_429(monkeypatch):
+    from app.core.config import get_settings
+    get_settings.cache_clear()
+    monkeypatch.setenv("API_RATE_LIMIT", "2")
+    app = create_app()
+    settings = Settings(GEMINI_API_KEY="test-key", GEMINI_MODEL="gemini-2.5-flash", API_RATE_LIMIT=2)
+    client_mock = MockClient([_valid_draft_json(), _valid_draft_json()])
+    service = GeminiForensicService(settings=settings, client=client_mock)
+    app.dependency_overrides[get_gemini_service] = lambda: service
+    client = TestClient(app)
+
+    payload = {"input_type": "text", "content": "Pay ₹2,500 as a refundable onboarding fee within 30 minutes."}
+    assert client.post("/api/v1/analyze", json=payload).status_code == 200
+    assert client.post("/api/v1/analyze", json=payload).status_code == 200
+    limited = client.post("/api/v1/analyze", json=payload)
+    assert limited.status_code == 429
+    assert limited.json()["error"]["code"] == "RATE_LIMIT_EXCEEDED"
+    get_settings.cache_clear()
+
+

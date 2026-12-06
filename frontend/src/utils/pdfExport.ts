@@ -1,6 +1,16 @@
 import { jsPDF } from "jspdf";
 import { InvestigationResponse } from "../types/forensics";
 
+function sanitizePdfText(text: string): string {
+  return text
+    .replace(/₹/g, "INR ")
+    .replace(/€/g, "EUR ")
+    .replace(/£/g, "GBP ")
+    .replace(/[—–]/g, "-")
+    .replace(/[“”]/g, '"')
+    .replace(/[‘’]/g, "'");
+}
+
 export function downloadForensicPdf(investigation: InvestigationResponse): void {
   const doc = new jsPDF({ unit: "pt", format: "a4" });
   const pageWidth = doc.internal.pageSize.getWidth();
@@ -32,7 +42,7 @@ export function downloadForensicPdf(investigation: InvestigationResponse): void 
     doc.setFont("helvetica", bold ? "bold" : "normal");
     doc.setFontSize(fontSize);
     doc.setTextColor(color[0], color[1], color[2]);
-    const lines = doc.splitTextToSize(text, maxWidth) as string[];
+    const lines = doc.splitTextToSize(sanitizePdfText(text), maxWidth) as string[];
     for (const line of lines) {
       ensureSpace(16);
       doc.text(line, margin, y);
