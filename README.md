@@ -156,7 +156,6 @@ All errors return a consistent JSON structure:
 ```
 
 ## 9. Deployment
-https://github.com/byttersweet/scam-autopsy/issues/1
 ### Backend (Render)
 1. Push repository to GitHub (`scam-autopsy`).
 2. Create a new Web Service on Render (or use `render.yaml`).
