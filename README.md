@@ -156,7 +156,6 @@ All errors return a consistent JSON structure:
 ```
 
 ## 9. Deployment
-<!-- Uploading "Screenshot 2026-12-06 190648.png"... -->
 ### Backend (Render)
 1. Push repository to GitHub (`scam-autopsy`).
 2. Create a new Web Service on Render (or use `render.yaml`).
