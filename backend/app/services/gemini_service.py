@@ -36,13 +36,13 @@ class DraftAttackStep(BaseModel):
     step: int
     title: str
     description: str
-    supporting_evidence: Optional[str] = None
+    supporting_evidence: Optional[str]
 
 
 class DraftObjectiveDetails(BaseModel):
     primary_objective: str
     induced_action: str
-    targeted_assets: list[str] = Field(default_factory=list)
+    targeted_assets: list[str]
     potential_harm: str
 
 
@@ -50,16 +50,16 @@ class GeminiForensicDraft(BaseModel):
     ai_risk_score: int = Field(..., ge=0, le=100)
     confidence: float = Field(..., ge=0.0, le=1.0)
     scam_category: str
-    detected_language: str = "English"
+    detected_language: str
     summary: str
-    evidence: list[DraftEvidence] = Field(default_factory=list)
-    manipulation_techniques: list[DraftManipulation] = Field(default_factory=list)
+    evidence: list[DraftEvidence]
+    manipulation_techniques: list[DraftManipulation]
     attacker_objective: str
     attacker_objective_details: DraftObjectiveDetails
-    attack_sequence: list[DraftAttackStep] = Field(default_factory=list)
-    recommended_actions: list[str] = Field(default_factory=list)
-    uncertainty_notes: list[str] = Field(default_factory=list)
-    extracted_text: Optional[str] = None
+    attack_sequence: list[DraftAttackStep]
+    recommended_actions: list[str]
+    uncertainty_notes: list[str]
+    extracted_text: Optional[str]
 
 
 SYSTEM_INSTRUCTION = """You are SCAM AUTOPSY, an objective digital forensics analyst investigating potentially fraudulent digital content.
